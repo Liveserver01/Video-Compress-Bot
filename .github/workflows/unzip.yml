@@ -1,0 +1,30 @@
+name: Download and Unzip Repo
+
+on:
+  push:
+    branches:
+      - main   # ya jis branch par chalana hai
+
+jobs:
+  unzip-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout current repo
+      - name: Checkout Repo
+        uses: actions/checkout@v3
+
+      # 2. Download ZIP from GitHub (ya kisi aur URL se)
+      - name: Download ZIP
+        run: |
+          curl -L -o repo.zip https://github.com/<username>/<repo>/archive/refs/heads/main.zip
+
+      # 3. Unzip
+      - name: Extract ZIP
+        run: |
+          mkdir extracted
+          unzip repo.zip -d extracted
+
+      # 4. (Optional) Show extracted files
+      - name: Show extracted files
+        run: ls -R extracted
