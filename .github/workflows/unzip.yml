@@ -17,7 +17,7 @@ jobs:
       # 2. Download ZIP from GitHub (ya kisi aur URL se)
       - name: Download ZIP
         run: |
-          curl -L -o repo.zip https://github.com/<username>/<repo>/archive/refs/heads/main.zip
+          curl -L -o repo.zip https://github.com/Liveserver01/Video-Compress-Bot.git
 
       # 3. Unzip
       - name: Extract ZIP
